@@ -2,6 +2,9 @@
 
 > 학습(모델 훈련)을 돌리는 동안 **"컴퓨터 건드리지 말아주세요"** 를 띄워 두는 전체화면 안내 페이지와, 그 페이지에서 쓰는 반복 재생 영상을 보관하는 저장소입니다.
 
+
+<p align="center"><img src="docs/demo.gif" alt="실행 예시" width="640"></p>
+
 ---
 
 ## ⚠️ 고지 (Notice)
@@ -20,6 +23,7 @@
 .
 ├── index.html            # 안내 화면 - 마우스 커서 숨김 버전 (기본)
 ├── index_mouse.html      # 안내 화면 - 마우스 커서 보이는 버전
+├── docs/demo.gif         # README 예시 영상 (2초)
 ├── original.html         # 최초 원본 (텍스트만 있는 버전, 영상·꺼짐 방지 없음) — 기록용
 └── videos/
     ├── munchlax_black.mp4   # 먹고자 (왼쪽, 작은 영상)
