@@ -1,0 +1,28 @@
+# main 브랜치에 HTML이 바뀌어 push 되면, "latest" 릴리스에 HTML 파일을 자동으로 올립니다.
+# README의 다운로드 링크(releases/latest/download/...)는 항상 이 파일을 받습니다.
+name: Release HTML
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "index_mouse.html", ".github/workflows/release-html.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish HTML to latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="html-latest"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" index.html index_mouse.html \
+            --title "HTML 다운로드 (최신)" \
+            --notes "index.html: 마우스 숨김 / index_mouse.html: 마우스 보임 — main 브랜치 ${GITHUB_SHA::7} 기준 자동 생성" \
+            --latest
