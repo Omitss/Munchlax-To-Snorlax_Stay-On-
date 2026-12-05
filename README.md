@@ -42,9 +42,6 @@
        src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4"></video>
 ```
 
-비유하자면 **반찬(영상)은 식당(GitHub)에 맡겨 두고, 도시락(HTML)에는 식당 주소만 적어 두는 것** 입니다.
-그래서 HTML 파일 하나만 있으면 어디서든 재생되지만, **인터넷 연결은 꼭 필요**합니다.
-
 ## 🚀 사용법
 
 ### 방법 A. HTML 파일 하나로 사용하기
@@ -55,8 +52,6 @@
 2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
 3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
 4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
-
-> 영상은 GitHub(jsDelivr)에서 불러오므로 **인터넷 연결이 필요**합니다. `ETC` 같은 로컬 영상 폴더는 필요 없습니다.
 
 ### 방법 B. 내 HTML에 영상만 가져다 쓰기
 아래 주소를 `<video>` / `<source>` 의 `src` 에 그대로 넣으면 됩니다.
