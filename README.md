@@ -1,14 +1,15 @@
 # Munchlax To Snorlax_Stay On
 
 > 학습(모델 훈련)을 돌리는 동안 **"컴퓨터 건드리지 말아주세요"** 를 띄워 두는 전체화면 안내 페이지와, 그 페이지에서 쓰는 반복 재생 영상을 보관하는 저장소입니다.
+> 페이지를 켜두면 꺼짐방지 기능이 있습니다.
 
 
 ## 🚀 사용법/다운로드
 
 ### 방법
-1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (원하는 이름으로 바꿔도 됩니다)
-   - 마우스 숨김: [index.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index.html)
-   - 마우스 보임: [index_mouse.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index_mouse.html)
+1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (파일명을 원하는 이름으로 바꿔도 됩니다)
+   - 실행 시 마우스 숨김: [index.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index.html)
+   - 실행 시 마우스 보임: [index_mouse.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index_mouse.html)
 2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
 3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
 4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
@@ -62,12 +63,7 @@
 ## 🔧 참고 / 문제 해결
 
 - **영상이 안 나와요** → 인터넷 연결을 확인하고 `Ctrl + F5` 로 새로고침하세요. 학교·회사 네트워크에서 `cdn.jsdelivr.net` 이 막혀 있는지도 확인해 주세요.
-- **영상을 교체했는데 예전 영상이 나와요** → jsDelivr 캐시 때문입니다. 주소의 `@main` 을 커밋 해시(예: `@3fe1d83`)로 바꾸거나 `https://purge.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4` 를 한 번 열어 캐시를 비우세요.
 - **꺼짐 방지: 실패** → 화면을 한 번 클릭하세요. (브라우저가 사용자 동작 후에만 허용하는 경우가 있습니다) 그래도 안 되면 Windows 전원 설정에서 화면 끄기 시간을 늘려 주세요.
-- jsDelivr는 파일당 약 **20MB** 제한이 있으니, 영상은 짧게·작게 압축해서 올리는 걸 권장합니다.
-  ```bash
-  ffmpeg -i 원본.mp4 -vf "scale=480:-2" -an -c:v libx264 -crf 30 -movflags +faststart snorlax_black.mp4
-  ```
 
 ## 📜 License
 
