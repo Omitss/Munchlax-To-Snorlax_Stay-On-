@@ -20,6 +20,7 @@
 .
 ├── index.html            # 안내 화면 - 마우스 커서 숨김 버전 (기본)
 ├── index_mouse.html      # 안내 화면 - 마우스 커서 보이는 버전
+├── original.html         # 최초 원본 (텍스트만 있는 버전, 영상·꺼짐 방지 없음) — 기록용
 └── videos/
     ├── munchlax_black.mp4   # 먹고자 (왼쪽, 작은 영상)
     └── snorlax_black.mp4    # 잠만보 (오른쪽, 큰 영상)
