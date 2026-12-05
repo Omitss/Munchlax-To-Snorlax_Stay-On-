@@ -33,23 +33,21 @@
 - 화면을 한 번 클릭하면 **전체화면** 전환, **더블클릭하면 전체화면 종료** (ESC 키도 가능)
 - 마우스 커서 숨김(`index.html`) / 보임(`index_mouse.html`) 두 가지 버전, 텍스트 선택 방지
 
-## 🎬 영상은 어떻게 불러오나요? (로컬 → 온라인 자동 전환)
+## 🎬 영상은 어떻게 불러오나요? (GitHub에서만)
 
-`<video>` 안에 `<source>` 를 2개 넣어 두었습니다. 브라우저는 위에서부터 시도하고, 실패하면 다음 걸로 넘어갑니다.
+영상은 PC에 따로 둘 필요 없이, 이 저장소의 `videos/` 폴더에 있는 파일을 **jsDelivr CDN** 으로 바로 불러옵니다.
 
 ```html
-<video class="mon" autoplay loop muted playsinline>
-  <source src="ETC/잠만보_black.mp4" type="video/mp4">   <!-- 1순위: 내 PC의 ETC 폴더 -->
-  <source src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4" type="video/mp4"> <!-- 2순위: 온라인 -->
-</video>
+<video class="mon" autoplay loop muted playsinline
+       src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4"></video>
 ```
 
-비유하자면 **"서랍(ETC)부터 열어 보고, 없으면 배달(jsDelivr) 시키기"** 입니다.
-그래서 `ETC` 폴더가 있으면 인터넷 없이도 재생되고, 없으면 이 저장소의 영상을 자동으로 받아 재생합니다.
+비유하자면 **반찬(영상)은 식당(GitHub)에 맡겨 두고, 도시락(HTML)에는 식당 주소만 적어 두는 것** 입니다.
+그래서 HTML 파일 하나만 있으면 어디서든 재생되지만, **인터넷 연결은 꼭 필요**합니다.
 
 ## 🚀 사용법
 
-### 방법 A. 파일 하나만 들고 다니기 (가장 간단)
+### 방법 A. HTML 파일 하나로 사용하기
 1. 원하는 버전을 다운로드합니다. (원하는 이름으로 바꿔도 됩니다)
    - 마우스 숨김: [index.html](https://raw.githubusercontent.com/Omitss/Munchlax-To-Snorlax_Stay-On-/main/index.html)
    - 마우스 보임: [index_mouse.html](https://raw.githubusercontent.com/Omitss/Munchlax-To-Snorlax_Stay-On-/main/index_mouse.html)
@@ -58,16 +56,9 @@
 3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
 4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
 
-> 이 경우 영상은 인터넷에서 불러오므로 **인터넷 연결이 필요**합니다.
+> 영상은 GitHub(jsDelivr)에서 불러오므로 **인터넷 연결이 필요**합니다. `ETC` 같은 로컬 영상 폴더는 필요 없습니다.
 
-### 방법 B. 오프라인 PC에서 쓰기
-1. `index.html` 과 같은 위치에 `ETC` 폴더를 만듭니다.
-2. `videos/` 의 영상을 받아 아래 이름으로 넣습니다.
-   - `ETC/먹고자_black.mp4`
-   - `ETC/잠만보_black.mp4`
-3. `index.html` 을 엽니다. → 인터넷 없이 로컬 영상으로 재생됩니다.
-
-### 방법 C. 내 HTML에 영상만 가져다 쓰기
+### 방법 B. 내 HTML에 영상만 가져다 쓰기
 아래 주소를 `<video>` / `<source>` 의 `src` 에 그대로 넣으면 됩니다.
 
 | 영상 | 주소 |
@@ -77,7 +68,7 @@
 
 ## 🔧 참고 / 문제 해결
 
-- **영상이 안 나와요** → 인터넷 연결 확인, 또는 방법 B로 `ETC` 폴더 사용.
+- **영상이 안 나와요** → 인터넷 연결을 확인하고 `Ctrl + F5` 로 새로고침하세요. 학교·회사 네트워크에서 `cdn.jsdelivr.net` 이 막혀 있는지도 확인해 주세요.
 - **영상을 교체했는데 예전 영상이 나와요** → jsDelivr 캐시 때문입니다. 주소의 `@main` 을 커밋 해시(예: `@3fe1d83`)로 바꾸거나 `https://purge.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4` 를 한 번 열어 캐시를 비우세요.
 - **꺼짐 방지: 실패** → 화면을 한 번 클릭하세요. (브라우저가 사용자 동작 후에만 허용하는 경우가 있습니다) 그래도 안 되면 Windows 전원 설정에서 화면 끄기 시간을 늘려 주세요.
 - jsDelivr는 파일당 약 **20MB** 제한이 있으니, 영상은 짧게·작게 압축해서 올리는 걸 권장합니다.
