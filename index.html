@@ -129,9 +129,20 @@
 
   keepAwake();
   document.addEventListener('visibilitychange', keepAwake);
+  // 클릭 1번: 전체화면 켜기 / 더블클릭: 전체화면 끄기
+  let fullAt = 0; // 전체화면이 켜진 시각
+  document.addEventListener('fullscreenchange', () => {
+    fullAt = document.fullscreenElement ? Date.now() : 0;
+  });
   addEventListener('click', () => {
     keepAwake();
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  });
+  addEventListener('dblclick', () => {
+    // 더블클릭의 첫 클릭으로 방금 켜진 전체화면은 끄지 않음 (켜지자마자 꺼지는 것 방지)
+    if (document.fullscreenElement && Date.now() - fullAt > 600) {
+      document.exitFullscreen?.().catch(()=>{});
+    }
   });
 </script>
 </body>
