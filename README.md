@@ -3,6 +3,16 @@
 > 학습(모델 훈련)을 돌리는 동안 **"컴퓨터 건드리지 말아주세요"** 를 띄워 두는 전체화면 안내 페이지와, 그 페이지에서 쓰는 반복 재생 영상을 보관하는 저장소입니다.
 
 
+## 🚀 사용법/다운로드
+
+### 방법
+1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (원하는 이름으로 바꿔도 됩니다)
+   - 마우스 숨김: [index.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index.html)
+   - 마우스 보임: [index_mouse.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index_mouse.html)
+2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
+3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
+4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
+
 ## 🎥 실행 예시
 
 <p align="center"><img src="docs/demo.gif" alt="실행 예시" width="640"></p>
@@ -48,16 +58,6 @@
 <video class="mon" autoplay loop muted playsinline
        src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4"></video>
 ```
-
-## 🚀 사용법/다운로드
-
-### 방법
-1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (원하는 이름으로 바꿔도 됩니다)
-   - 마우스 숨김: [index.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index.html)
-   - 마우스 보임: [index_mouse.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index_mouse.html)
-2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
-3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
-4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
 
 ## 🔧 참고 / 문제 해결
 
