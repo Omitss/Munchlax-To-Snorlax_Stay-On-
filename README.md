@@ -51,21 +51,13 @@
 
 ## 🚀 사용법
 
-### 방법 A. HTML 파일 하나로 사용하기
+### 방법
 1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (원하는 이름으로 바꿔도 됩니다)
    - 마우스 숨김: [index.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index.html)
    - 마우스 보임: [index_mouse.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index_mouse.html)
 2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
 3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
 4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
-
-### 방법 B. 내 HTML에 영상만 가져다 쓰기
-아래 주소를 `<video>` / `<source>` 의 `src` 에 그대로 넣으면 됩니다.
-
-| 영상 | 주소 |
-|---|---|
-| 먹고자 | `https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/munchlax_black.mp4` |
-| 잠만보 | `https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4` |
 
 ## 🔧 참고 / 문제 해결
 
