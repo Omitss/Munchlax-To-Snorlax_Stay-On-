@@ -18,7 +18,8 @@
 
 ```
 .
-├── index.html            # 안내 화면 (데이터 학습 중 / 컴퓨터 건드리지 말아주세요)
+├── index.html            # 안내 화면 - 마우스 커서 숨김 버전 (기본)
+├── index_mouse.html      # 안내 화면 - 마우스 커서 보이는 버전
 └── videos/
     ├── munchlax_black.mp4   # 먹고자 (왼쪽, 작은 영상)
     └── snorlax_black.mp4    # 잠만보 (오른쪽, 큰 영상)
@@ -29,7 +30,7 @@
 - 먹고자 → (데이터 냠냠 화살표) → 잠만보 로 "학습해서 진화 중" 연출
 - **화면 꺼짐 방지** (Wake Lock API) — 우측 하단에 상태 표시
 - 화면을 한 번 클릭하면 **전체화면** 전환
-- 마우스 커서 숨김, 텍스트 선택 방지
+- 마우스 커서 숨김(`index.html`) / 보임(`index_mouse.html`) 두 가지 버전, 텍스트 선택 방지
 
 ## 🎬 영상은 어떻게 불러오나요? (로컬 → 온라인 자동 전환)
 
@@ -48,7 +49,10 @@
 ## 🚀 사용법
 
 ### 방법 A. 파일 하나만 들고 다니기 (가장 간단)
-1. 이 저장소의 `index.html` 을 다운로드합니다. (원하는 이름으로 바꿔도 됩니다)
+1. 원하는 버전을 다운로드합니다. (원하는 이름으로 바꿔도 됩니다)
+   - 마우스 숨김: [index.html](https://raw.githubusercontent.com/Omitss/Munchlax-To-Snorlax_Stay-On-/main/index.html)
+   - 마우스 보임: [index_mouse.html](https://raw.githubusercontent.com/Omitss/Munchlax-To-Snorlax_Stay-On-/main/index_mouse.html)
+   - 링크를 연 뒤 `Ctrl + S` 로 저장하세요.
 2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
 3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
 4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
