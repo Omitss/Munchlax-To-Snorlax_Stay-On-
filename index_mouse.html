@@ -129,19 +129,30 @@
 
   keepAwake();
   document.addEventListener('visibilitychange', keepAwake);
-  // 클릭 1번: 전체화면 켜기 / 더블클릭: 전체화면 끄기
-  let fullAt = 0; // 전체화면이 켜진 시각
-  document.addEventListener('fullscreenchange', () => {
-    fullAt = document.fullscreenElement ? Date.now() : 0;
-  });
-  addEventListener('click', () => {
+  // 클릭 1번: 전체화면 켜기 / 빠르게 2번 클릭(더블클릭): 전체화면 끄기
+  // dblclick 이벤트 대신 클릭 간격을 직접 재서 판단 (브라우저·환경 차이 방지)
+  const DOUBLE_MS = 400;   // 두 클릭 사이가 이 시간 안이면 더블클릭
+  let lastClick = 0;       // 직전 클릭 시각
+  let fullAt = 0;          // 전체화면이 켜진 시각
+  const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+  document.addEventListener('fullscreenchange', () => { fullAt = isFull() ? Date.now() : 0; });
+  document.addEventListener('webkitfullscreenchange', () => { fullAt = isFull() ? Date.now() : 0; });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;          // 왼쪽 버튼만
     keepAwake();
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
-  });
-  addEventListener('dblclick', () => {
-    // 더블클릭의 첫 클릭으로 방금 켜진 전체화면은 끄지 않음 (켜지자마자 꺼지는 것 방지)
-    if (document.fullscreenElement && Date.now() - fullAt > 600) {
-      document.exitFullscreen?.().catch(()=>{});
+    const now = Date.now();
+    const isDouble = now - lastClick < DOUBLE_MS;
+    lastClick = now;
+
+    if (!isFull()) {
+      const el = document.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(()=>{});
+    } else if (isDouble && now - fullAt > 600) {
+      // 방금 켜진 전체화면은 끄지 않음 (켜지자마자 꺼지는 것 방지)
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(()=>{});
+      lastClick = 0;
     }
   });
 </script>
