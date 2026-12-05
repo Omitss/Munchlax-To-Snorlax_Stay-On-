@@ -39,12 +39,13 @@
     display: flex; align-items: center; justify-content: center;
     gap: 2vw; width: 100%;
   }
+  /* 높이를 기준으로 크기를 정하고, 너비는 영상 비율대로 자동 */
   .mon {
-    width: 28vw; height: 36vh;
-    object-fit: contain;
+    height: 36vh; width: auto;
+    max-width: 34vw;
     background: #000;
   }
-  /* 먹고자: 잠만보의 1/2 크기, 세로 가운데 */
+  /* 먹고자: 잠만보 높이의 정확히 1/2 */
   .mon.small { height: 18vh; }
   .arrow { position: relative; width: 26vw; height: 16vh; }
   /* 흐르는 점선 */
