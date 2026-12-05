@@ -49,7 +49,7 @@
        src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4"></video>
 ```
 
-## 🚀 사용법
+## 🚀 사용법/다운로드
 
 ### 방법
 1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (원하는 이름으로 바꿔도 됩니다)
