@@ -25,6 +25,7 @@
 .
 ├── index.html            # 안내 화면 - 마우스 커서 숨김 버전 (기본)
 ├── index_mouse.html      # 안내 화면 - 마우스 커서 보이는 버전
+├── .github/workflows/release-html.yml  # HTML이 바뀌면 다운로드용 릴리스 자동 갱신
 ├── docs/demo.gif         # README 예시 영상 (2초)
 ├── original.html         # 최초 원본 (텍스트만 있는 버전, 영상·꺼짐 방지 없음) — 기록용
 └── videos/
@@ -51,10 +52,9 @@
 ## 🚀 사용법
 
 ### 방법 A. HTML 파일 하나로 사용하기
-1. 원하는 버전을 다운로드합니다. (원하는 이름으로 바꿔도 됩니다)
-   - 마우스 숨김: [index.html](https://raw.githubusercontent.com/Omitss/Munchlax-To-Snorlax_Stay-On-/main/index.html)
-   - 마우스 보임: [index_mouse.html](https://raw.githubusercontent.com/Omitss/Munchlax-To-Snorlax_Stay-On-/main/index_mouse.html)
-   - 링크를 연 뒤 `Ctrl + S` 로 저장하세요.
+1. 원하는 버전을 클릭하면 바로 다운로드됩니다. (원하는 이름으로 바꿔도 됩니다)
+   - 마우스 숨김: [index.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index.html)
+   - 마우스 보임: [index_mouse.html](https://github.com/Omitss/Munchlax-To-Snorlax_Stay-On-/releases/latest/download/index_mouse.html)
 2. 더블클릭해서 브라우저(Chrome / Edge 권장)로 엽니다.
 3. 화면을 **한 번 클릭** → 전체화면 + 꺼짐 방지 켜짐.
 4. 우측 하단이 `꺼짐 방지: 켜짐` 인지 확인하고 자리를 비웁니다.
