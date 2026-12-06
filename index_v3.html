@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 학습 중 (v3)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    cursor: none /* 마우스 숨김 버전: 움직이면 3초간 보임 */;
+    user-select: none;
+  }
+  .stage {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 3vh;
+    text-align: center;
+    padding: 4vw;
+  }
+  .title {
+    font-size: clamp(28px, min(6vw, 9vh), 150px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #9aa7c7;
+  }
+  /* ===== v3: 제목 + 타이머 묶음 ===== */
+  .top { display: flex; flex-direction: column; align-items: center; gap: 1.5vh; }
+  .timer {
+    display: flex; align-items: center; gap: 1.5vh;
+    font: 700 clamp(18px, 4.5vh, 64px) Consolas, "D2Coding", monospace;
+    color: #5ee6a8;
+    transition: opacity .3s;
+  }
+  .timer .cap { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-weight: 700; }
+  .timer.idle { opacity: .35; }                 /* 첫 클릭 전: 흐리게 */
+  .timer.paused #clock { animation: blink 1.2s ease-in-out infinite; }  /* 일시정지: 천천히 깜빡임 */
+  #toggle {
+    width: 1.4em; height: 1.4em; border-radius: 50%;
+    border: .12em solid #5ee6a8; background: transparent; color: #5ee6a8;
+    font-size: .8em; line-height: 1; cursor: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  #toggle:hover { background: rgba(94,230,168,.15); }
+  body.show-cursor { cursor: default; }
+  body.show-cursor #toggle { cursor: pointer; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .warn {
+    font-size: clamp(36px, min(10vw, 17vh), 260px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: #ff4d4d;
+  }
+  .evolve {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2vw; width: 100%;
+  }
+  /* 높이를 기준으로 크기를 정하고, 너비는 영상 비율대로 자동 */
+  .mon {
+    height: 36vh; width: auto;
+    max-width: 34vw;
+    background: #000;
+  }
+  /* 먹고자: 잠만보 높이의 정확히 1/2 */
+  .mon.small { height: 18vh; }
+  .arrow { position: relative; width: 26vw; height: 16vh; }
+  /* 흐르는 점선 */
+  .line {
+    position: absolute; left: 0; right: 3vh; top: calc(50% - .5vh); height: 1vh;
+    background: repeating-linear-gradient(90deg, #5ee6a8 0 3vh, transparent 3vh 5vh);
+    animation: flow .5s linear infinite;
+  }
+  /* 화살촉 */
+  .head {
+    position: absolute; right: 0; top: calc(50% - 3vh);
+    border-top: 3vh solid transparent;
+    border-bottom: 3vh solid transparent;
+    border-left: 4vh solid #5ee6a8;
+  }
+  /* 날아가는 데이터 */
+  .bit {
+    position: absolute; top: 0; left: 0;
+    font: 700 3.5vh Consolas, monospace;
+    color: #5ee6a8; opacity: 0;
+    animation: eat 2s linear infinite;
+  }
+  .bit:nth-of-type(2) { animation-delay: .5s; }
+  .bit:nth-of-type(3) { animation-delay: 1s; }
+  .bit:nth-of-type(4) { animation-delay: 1.5s; }
+  .label {
+    position: absolute; bottom: 0; width: 100%;
+    font-size: 3.5vh; font-weight: 700; color: #5ee6a8;
+  }
+  @keyframes flow { to { background-position: 5vh 0; } }
+  @keyframes eat {
+    0%   { left: 0;   opacity: 0; transform: scale(1.2); }
+    15%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { left: 80%; opacity: 0; transform: scale(.5); }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="top">
+      <div class="title">데이터 학습 중입니다</div>
+      <div class="timer idle" id="timer">
+        <button id="toggle" type="button" title="일시정지/재생 (Space)" aria-label="일시정지/재생">▶</button>
+        <span class="cap">학습 경과</span>
+        <span id="clock">00:00:00</span>
+      </div>
+    </div>
+    <div class="evolve">
+      <video class="mon small" autoplay loop muted playsinline
+             src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/munchlax_black.mp4"></video>
+      <div class="arrow">
+        <span class="bit">0101</span>
+        <span class="bit">1100</span>
+        <span class="bit">1010</span>
+        <span class="bit">0011</span>
+        <div class="line"></div>
+        <div class="head"></div>
+        <div class="label">데이터 냠냠</div>
+      </div>
+      <video class="mon" autoplay loop muted playsinline
+             src="https://cdn.jsdelivr.net/gh/Omitss/Munchlax-To-Snorlax_Stay-On-@main/videos/snorlax_black.mp4"></video>
+    </div>
+    <div class="warn">컴퓨터 건드리지<br>말아주세요</div>
+  </div>
+<div id="wake" style="position:fixed; right:2vh; bottom:2vh; font-size:2vh; color:#666;">꺼짐 방지: 확인 중</div>
+<script>
+  const status = document.getElementById('wake');
+  let lock = null;
+
+  async function keepAwake() {
+    if (lock || document.visibilityState !== 'visible') return;
+    try {
+      lock = await navigator.wakeLock.request('screen');
+      status.textContent = '꺼짐 방지: 켜짐';
+      lock.addEventListener('release', () => {
+        lock = null;
+        status.textContent = '꺼짐 방지: 꺼짐';
+      });
+    } catch (e) {
+      status.textContent = '꺼짐 방지: 실패 (화면을 클릭하세요)';
+    }
+  }
+
+  keepAwake();
+  document.addEventListener('visibilitychange', keepAwake);
+  // 클릭 1번: 전체화면 켜기 / 빠르게 2번 클릭(더블클릭): 전체화면 끄기
+  // dblclick 이벤트 대신 클릭 간격을 직접 재서 판단 (브라우저·환경 차이 방지)
+  const DOUBLE_MS = 400;   // 두 클릭 사이가 이 시간 안이면 더블클릭
+  let lastClick = 0;       // 직전 클릭 시각
+  let fullAt = 0;          // 전체화면이 켜진 시각
+  const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+  document.addEventListener('fullscreenchange', () => { fullAt = isFull() ? Date.now() : 0; });
+  document.addEventListener('webkitfullscreenchange', () => { fullAt = isFull() ? Date.now() : 0; });
+
+  // ===== v3: 경과 시간 타이머 =====
+  // 첫 클릭 시각부터 셉니다. 일시정지한 시간은 빼고, 전체화면을 껐다 켜도 이어집니다.
+  const timerEl = document.getElementById('timer');
+  const clockEl = document.getElementById('clock');
+  const toggleBtn = document.getElementById('toggle');
+  let started = false;   // 첫 클릭 했는지
+  let running = false;   // 지금 흐르는 중인지
+  let acc = 0;           // 일시정지 전까지 쌓인 시간(ms)
+  let runFrom = 0;       // 마지막으로 재생을 시작한 시각
+
+  const pad = (n) => String(n).padStart(2, '0');
+  function render() {
+    const ms = acc + (running ? Date.now() - runFrom : 0);
+    const t = Math.floor(ms / 1000);
+    clockEl.textContent = `${pad(Math.floor(t / 3600))}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`;
+  }
+  function play() {
+    if (running) return;
+    started = running = true;
+    runFrom = Date.now();
+    timerEl.classList.remove('idle', 'paused');
+    toggleBtn.textContent = '⏸';
+  }
+  function pause() {
+    if (!running) return;
+    acc += Date.now() - runFrom;
+    running = false;
+    timerEl.classList.add('paused');
+    toggleBtn.textContent = '▶';
+    render();
+  }
+  const toggle = () => (running ? pause() : play());
+  setInterval(render, 250);
+
+  // 버튼: 전체화면 동작과 완전히 분리 (빠르게 두 번 눌러도 전체화면이 꺼지지 않음)
+  toggleBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); keepAwake(); });
+  toggleBtn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); toggleBtn.blur(); });
+
+  // Space 키로도 일시정지/재생
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); keepAwake(); toggle(); }
+  });
+
+  // 마우스를 움직이면 커서를 3초간 보여줌 (마우스 숨김 버전에서 버튼을 누를 수 있게)
+  const HIDE_CURSOR = true;
+  let cursorTimer = 0;
+  if (!HIDE_CURSOR) document.body.classList.add('show-cursor');   // 마우스 보이는 버전: 항상 표시
+  else {
+    document.addEventListener('mousemove', () => {
+      document.body.classList.add('show-cursor');
+      clearTimeout(cursorTimer);
+      cursorTimer = setTimeout(() => document.body.classList.remove('show-cursor'), 3000);
+    });
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;          // 왼쪽 버튼만
+    keepAwake();
+    if (!started) play();                // 첫 클릭: 타이머 시작
+    const now = Date.now();
+    const isDouble = now - lastClick < DOUBLE_MS;
+    lastClick = now;
+
+    if (!isFull()) {
+      const el = document.documentElement;
+      (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(()=>{});
+    } else if (isDouble && now - fullAt > 600) {
+      // 방금 켜진 전체화면은 끄지 않음 (켜지자마자 꺼지는 것 방지)
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(()=>{});
+      lastClick = 0;
+    }
+  });
+</script>
+</body>
+</html>

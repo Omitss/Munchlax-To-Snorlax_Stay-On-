@@ -5,7 +5,7 @@ name: Release HTML
 on:
   push:
     branches: [main]
-    paths: ["index.html", "index_mouse.html", ".github/workflows/release-html.yml"]
+    paths: ["index.html", "index_mouse.html", "index_v3.html", "index_v3_mouse.html", ".github/workflows/release-html.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
         run: |
           TAG="html-latest"
           gh release delete "$TAG" --yes --cleanup-tag || true
-          gh release create "$TAG" index.html index_mouse.html \
+          gh release create "$TAG" index.html index_mouse.html index_v3.html index_v3_mouse.html \
             --title "HTML 다운로드 (최신)" \
-            --notes "index.html: 마우스 숨김 / index_mouse.html: 마우스 보임 — main 브랜치 ${GITHUB_SHA::7} 기준 자동 생성" \
+            --notes "v2 index.html: 마우스 숨김 / index_mouse.html: 마우스 보임 · v3(타이머) index_v3.html / index_v3_mouse.html — main 브랜치 ${GITHUB_SHA::7} 기준 자동 생성" \
             --latest
