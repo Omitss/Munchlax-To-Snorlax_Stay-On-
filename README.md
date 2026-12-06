@@ -21,7 +21,13 @@
 
 ## 🎥 실행 예시
 
-<p align="center"><img src="docs/demo.gif" alt="실행 예시" width="640"></p>
+### 실행 예시 v2
+
+<p align="center"><img src="docs/demo_v2.gif" alt="실행 예시 v2" width="640"></p>
+
+### 실행 예시 v3
+
+<p align="center"><img src="docs/demo_v3.gif" alt="실행 예시 v3" width="640"></p>
 
 ---
 
@@ -44,7 +50,8 @@
 ├── index_v3.html         # v3 - 경과 시간 타이머 + 일시정지/재생, 마우스 숨김 (움직이면 3초간 보임)
 ├── index_v3_mouse.html   # v3 - 경과 시간 타이머 + 일시정지/재생, 마우스 보임
 ├── .github/workflows/release-html.yml  # HTML이 바뀌면 다운로드용 릴리스 자동 갱신
-├── docs/demo.gif         # README 예시 영상 (2초)
+├── docs/demo_v2.gif      # README 예시 영상 - v2
+├── docs/demo_v3.gif      # README 예시 영상 - v3 (타이머)
 ├── original.html         # 최초 원본 (텍스트만 있는 버전, 영상·꺼짐 방지 없음) — 기록용
 └── videos/
     ├── munchlax_black.mp4   # 먹고자 (왼쪽, 작은 영상)
